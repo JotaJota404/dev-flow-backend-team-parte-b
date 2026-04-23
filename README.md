@@ -1,9 +1,14 @@
-# dev-flow-backend-team-parte-b
+package com.devflow.service;
 
-Desenvolvimento de API REST escalável utilizando Java 17 e Spring Boot.
+import com.devflow.dto.ProjetoRequestDto;
+import com.devflow.dto.ProjetoResponseDto;
+import java.util.List;
 
-Implementação de persistência de dados com Spring Data JPA e integração com MySQL.
-
-Estruturação de lógica de negócio em ambiente corporativo, focando em segurança e performance das requisições.
-
-Colaboração em ambiente versionado (Git), garantindo a integridade do código em múltiplas branches.
+public interface ProjetoService {
+    ProjetoResponseDto criarProjeto(ProjetoRequestDto request);
+    List<ProjetoResponseDto> listarProjetos();
+    ProjetoResponseDto buscarProjeto(Long id);
+    ProjetoResponseDto atualizarProjeto(Long id, ProjetoRequestDto request);
+    void deletarProjeto(Long id);
+    
+}
